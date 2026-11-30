@@ -1,0 +1,23 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+
+{% block titulo %}Pedidos · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <h1>Pedidos</h1>
+    <p class="suave">Olá, {{ user.username }}. Só quem fez login vê esta página.</p>
+    <table class="tabela">
+      <thead><tr><th>#</th><th>Cliente</th><th>Produto</th><th>Entrega</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for pedido in pedidos %}
+          <tr><td>{{ pedido.id }}</td><td>{{ pedido.cliente }}</td><td>{{ pedido.produto }}</td><td>{{ pedido.data }}</td><td>{{ pedido.status }}</td></tr>
+        {% empty %}
+          <tr><td colspan="5" class="suave">Nenhum pedido ainda. Os pedidos aparecem aqui quando a encomenda for para o banco (Encontro 18).</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+
+{% block titulo %}Encomenda · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <h1>Fazer uma encomenda</h1>
+
+    {% if recebido %}
+      <div class="alerta alerta--sucesso">
+        <strong>Recebemos os dados, {{ recebido.nome|default:"cliente" }}!</strong><br>
+        {{ recebido.quantidade }} × {{ recebido.produto }} para {{ recebido.data }} ({{ recebido.forma }}).<br>
+        <span class="suave">Aviso da turma: esta página ainda não grava no banco. A encomenda vai para o banco no Encontro 18.</span>
+      </div>
+    {% endif %}
+
+    <form method="post" class="form cartao">
+      {% csrf_token %}
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Cliente Teste" required>
+        <p class="ajuda">Use só dados fictícios.</p>
+      </div>
+      <div class="campo">
+        <label for="produto">Produto</label>
+        <select id="produto" name="produto" required>
+          {% for produto in produtos %}
+            <option value="{{ produto.nome }}">{{ produto.nome }} · {{ produto.preco_formatado }} / {{ produto.unidade }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="quantidade">Quantidade</label>
+        <input type="number" id="quantidade" name="quantidade" min="1" value="1" required>
+      </div>
+      <div class="campo">
+        <label for="data">Data de entrega</label>
+        <input type="date" id="data" name="data" min="{{ amanha }}" required>
+        <p class="ajuda">Nunca hoje. Bolo de festa: 3 dias antes (5 em maio e junho).</p>
+      </div>
+      <div class="campo">
+        <label for="forma">Entrega ou retirada</label>
+        <select id="forma" name="forma">
+          {% for valor, nome, taxa in zonas %}
+            <option value="{{ nome }}">{{ nome }}{% if taxa %} · R$ {{ taxa }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn">Enviar encomenda</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
