@@ -73,6 +73,8 @@ Todos rodam no **terminal cmd** do VS Code, na pasta `doce-lia-sistema` (onde es
 | `python manage.py createsuperuser` | Cria o usuário que entra em `/admin/` e pode tudo |
 | `python manage.py changepassword <usuario>` | Troca a senha de um usuário (esqueceu a senha? é este) |
 
+Depois de criar o superusuário, entre em `http://127.0.0.1:8000/admin/` e abra **Produtos** para cadastrar ou editar o cardápio. Para que um produto apareça na página de encomenda, deixe **Disponível** marcado.
+
 ## 8. Para explorar
 
 | Comando | Para que serve |

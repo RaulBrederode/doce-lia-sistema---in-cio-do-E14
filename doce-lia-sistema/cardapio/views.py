@@ -1,11 +1,14 @@
 # Ajuda: ninguém
 from django.shortcuts import render
 
-from .catalogo import CATEGORIAS, PRODUTOS
+from .choices import Categoria
+from .models import Produto
 
 
 def cardapio(request):
     categoria = request.GET.get("categoria", "")
-    produtos = [p for p in PRODUTOS if not categoria or p.categoria == categoria]
+    produtos = Produto.objects.all()
+    if categoria:
+        produtos = produtos.filter(categoria=categoria)
     return render(request, "cardapio/cardapio.html",
-                  {"produtos": produtos, "categorias": CATEGORIAS, "categoria": categoria})
+                  {"produtos": produtos, "categorias": Categoria.choices, "categoria": categoria})

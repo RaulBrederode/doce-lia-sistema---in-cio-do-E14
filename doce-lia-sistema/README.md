@@ -6,7 +6,7 @@ Projeto Django da Doce Lia no ponto de **início do Encontro 14**. O projeto já
 - **Login** da área da Dona Lia.
 - **Banco** com as migrações do Django aplicadas.
 
-**Fica para hoje:** os `models.py` (a classe `Produto`) e o `admin.py`. Eles vêm como o `startapp` cria: quase vazios.
+**O cardápio é gerenciado pelo Django Admin:** os produtos ficam no banco, e o superusuário pode criar, editar e marcar itens como indisponíveis em `/admin/`.
 
 ---
 
@@ -68,7 +68,7 @@ Usuário inventado, e-mail só Enter, senha inventada e guardada fora do código
 | `/contas/login/` | Entrar | Django (auth) | Login com o superusuário |
 | `/pedidos/` | Pedidos | loja | Área da Dona Lia: só abre com login (`@login_required`) |
 | `/design-system/` | Design System | loja | Cores, fontes, botões, cartões, formulário e tabela |
-| `/admin/` | Admin | Django | Cadastro pelo admin (o Produto entra hoje) |
+| `/admin/` | Admin | Django | Cadastro e edição de produtos do cardápio |
 | qualquer outro | 404 | — | Página de erro da Doce Lia (aparece só com `DEBUG = False`) |
 
 ## O Design System
@@ -101,14 +101,12 @@ doce-lia-sistema/
 │   └── urls.py            ← admin/, contas/, cardapio/ e o include da loja
 ├── loja/
 │   ├── views.py · urls.py
-│   ├── models.py          ← hoje
-│   ├── admin.py           ← hoje
+│   ├── models.py · admin.py
 │   └── templates/loja/    ← inicio, encomenda, sobre, pedidos, design_system
 ├── cardapio/
-│   ├── catalogo.py        ← a lista de produtos (troque pelos 5 do kit)
+│   ├── catalogo.py        ← categorias e zonas de entrega
 │   ├── views.py · urls.py
-│   ├── models.py          ← hoje
-│   ├── admin.py           ← hoje
+│   ├── models.py · admin.py · migrations/
 │   └── templates/cardapio/cardapio.html
 ├── templates/
 │   ├── base.html
@@ -123,9 +121,14 @@ doce-lia-sistema/
 
 A pasta `.venv` **não vem no zip**: cada um cria a sua no passo 3.
 
-## Hoje (Encontro 14): onde mora o Produto?
+## Cadastrar produtos no admin
 
-O Produto é do cardápio, então a classe vai em **`cardapio/models.py`** e é registrada em **`cardapio/admin.py`**. A tabela que o `migrate` cria se chama **`cardapio_produto`** (app + model). Nos slides do Encontro 14 aparece `loja_produto` porque, lá, o model estava no app loja: o nome muda, o caminho é o mesmo.
+1. No terminal, na pasta do `manage.py`, rode `python manage.py migrate`.
+2. Crie um superusuário com `python manage.py createsuperuser` (se ainda não tiver).
+3. Inicie o site com `python manage.py runserver` e entre em `http://127.0.0.1:8000/admin/`.
+4. Faça login e clique em **Produtos** para adicionar ou editar itens. Os produtos cadastrados aparecem no cardápio, na página inicial e na lista de encomenda; desmarque **Disponível** para ocultar o item das encomendas e dos destaques.
+
+O cadastro inclui nome, categoria, sabores, preço, unidade e disponibilidade. A migração inicial também cadastra os cinco produtos de exemplo.
 
 ---
 
